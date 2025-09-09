@@ -17,7 +17,7 @@ export const GRID_SIZE = 9;
 export const BOX_SIZE = 3;
 
 export const DIFFICULTY = {
-  easy: 45,
+  easy: 55,
   medium: 32,
   hard: 28,
 };

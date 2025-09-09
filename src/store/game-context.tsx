@@ -80,12 +80,18 @@ const gameReducer = (state: GameState, action: Action): GameState => {
       if (state.initialGrid[row][col] !== null) return state;
 
       const newGrid = state.currentGrid.map(r => [...r]);
-      newGrid[row][col] = action.payload.value;
+      const value = action.payload.value;
+      newGrid[row][col] = value;
 
       const newHistory = state.history.slice(0, state.historyIndex + 1);
       newHistory.push(newGrid);
 
-      const conflicts = state.isConflictFeedbackOn ? findConflicts(newGrid, row, col) : [];
+      let conflicts: {row: number, col: number}[] = [];
+      if (value !== null && value !== state.solution[row][col]) {
+        conflicts.push({row, col});
+      } else if (state.isConflictFeedbackOn) {
+        conflicts = findConflicts(newGrid, row, col);
+      }
       
       const isSolved = checkWin(newGrid, state.solution);
 
