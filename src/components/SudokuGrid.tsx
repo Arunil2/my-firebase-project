@@ -29,14 +29,14 @@ export function SudokuGrid() {
              Math.floor(selectedCell.col / BOX_SIZE) === Math.floor(c / BOX_SIZE))
           );
           
-          const isSameValue = selectedCell && currentGrid[selectedCell.row][selectedCell.col] && currentGrid[selectedCell.row][selectedCell.col] === value && !isSelected;
+          const isSameValue = selectedCell && currentGrid[selectedCell.row][selectedCell.col] && currentGrid[selectedCell.row][selectedCell.col] === value;
 
 
           return (
             <button
               key={`${r}-${c}`}
               onClick={() => handleCellClick(r, c)}
-              disabled={isPrefilled || isSolved}
+              disabled={isSolved}
               className={cn(
                 "flex items-center justify-center aspect-square text-lg sm:text-2xl font-bold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:z-10",
                 "border-border/50",
@@ -50,7 +50,7 @@ export function SudokuGrid() {
                 isPrefilled ? 'text-primary-foreground' : 'text-accent',
                 isHighlighted && !isSelected ? 'bg-secondary' : '',
                 isSameValue && !isPrefilled ? 'bg-primary/20' : '',
-                isSelected && !isPrefilled ? 'bg-primary/40' : 'bg-transparent',
+                isSelected ? 'bg-primary/40' : 'bg-transparent',
                 isConflict && !isPrefilled ? 'bg-destructive/70 !text-destructive-foreground animate-pulse' : '',
                 'hover:bg-primary/10 disabled:hover:bg-transparent'
               )}

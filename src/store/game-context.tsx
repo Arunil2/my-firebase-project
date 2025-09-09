@@ -67,9 +67,6 @@ const gameReducer = (state: GameState, action: Action): GameState => {
       };
 
     case 'SELECT_CELL':
-      if (state.initialGrid[action.payload.row][action.payload.col] !== null) {
-        return state;
-      }
       return {
         ...state,
         selectedCell: action.payload,
