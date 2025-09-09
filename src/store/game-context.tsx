@@ -190,7 +190,7 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
   const [state, dispatch] = useReducer(gameReducer, initialState);
 
   const startNewGame = useCallback(() => {
-    const { puzzle, solution } = generateSudoku(DIFFICULTY.medium);
+    const { puzzle, solution } = generateSudoku(DIFFICULTY.easy);
     dispatch({ type: 'START_NEW_GAME', payload: { puzzle, solution } });
   }, []);
 
