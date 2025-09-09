@@ -14,7 +14,6 @@ export function ElementPad() {
   const { state, dispatch } = useGame();
   const { selectedCell, initialGrid, isSolved, currentGrid } = state;
   
-  // isClient check for hydration mismatch
   const [isClient, setIsClient] = React.useState(false);
   React.useEffect(() => {
     setIsClient(true);
@@ -44,7 +43,7 @@ export function ElementPad() {
       </CardHeader>
       <CardContent className="p-0">
         <TooltipProvider delayDuration={300}>
-          <div className="grid grid-cols-5 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             {ELEMENTS.map((el) => {
               const count = elementCounts[el];
               const remaining = GRID_SIZE - count;
