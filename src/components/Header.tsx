@@ -16,7 +16,7 @@ export function Header() {
     <header className="w-full text-center mb-4 sm:mb-6">
       <h1 className="text-4xl sm:text-5xl font-bold font-headline text-primary-foreground flex items-center justify-center">
         <AlchematrixIcon />
-        <span>lchematrix</span>
+        <span>Alchematrix</span>
       </h1>
       <p className="text-muted-foreground mt-1">A Sudoku-like game with a chemical twist.</p>
     </header>
