@@ -29,7 +29,8 @@ export function SudokuGrid() {
              Math.floor(selectedCell.col / BOX_SIZE) === Math.floor(c / BOX_SIZE))
           );
           
-          const isSameValue = selectedCell && currentGrid[selectedCell.row][selectedCell.col] && currentGrid[selectedCell.row][selectedCell.col] === value;
+          const selectedValue = selectedCell ? currentGrid[selectedCell.row][selectedCell.col] : null;
+          const isSameValue = selectedValue && value && selectedValue === value && !(selectedCell?.row === r && selectedCell?.col === c);
 
 
           return (
@@ -49,7 +50,7 @@ export function SudokuGrid() {
 
                 isPrefilled ? 'text-primary-foreground' : 'text-accent',
                 isHighlighted && !isSelected ? 'bg-secondary' : '',
-                isSameValue && !isPrefilled ? 'bg-primary/20' : '',
+                isSameValue ? 'bg-primary/20' : '',
                 isSelected ? 'bg-primary/40' : 'bg-transparent',
                 isConflict && !isPrefilled ? 'bg-destructive/70 !text-destructive-foreground animate-pulse' : '',
                 'hover:bg-primary/10 disabled:hover:bg-transparent'
