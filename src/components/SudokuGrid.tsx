@@ -21,7 +21,16 @@ export function SudokuGrid() {
           const isSelected = selectedCell?.row === r && selectedCell?.col === c;
           const isConflict = conflicts.some(p => p.row === r && p.col === c);
           const isPrefilled = initialGrid[r][c] !== null;
-          const isSameValue = selectedCell && currentGrid[selectedCell.row][selectedCell.col] && currentGrid[selectedCell.row][selectedCell.col] === value;
+
+          const isHighlighted = selectedCell && (
+            selectedCell.row === r ||
+            selectedCell.col === c ||
+            (Math.floor(selectedCell.row / BOX_SIZE) === Math.floor(r / BOX_SIZE) && 
+             Math.floor(selectedCell.col / BOX_SIZE) === Math.floor(c / BOX_SIZE))
+          );
+          
+          const isSameValue = selectedCell && currentGrid[selectedCell.row][selectedCell.col] && currentGrid[selectedCell.row][selectedCell.col] === value && !isSelected;
+
 
           return (
             <button
@@ -39,9 +48,10 @@ export function SudokuGrid() {
                  r === GRID_SIZE -1 ? "border-b-0" : "",
 
                 isPrefilled ? 'text-primary-foreground' : 'text-accent',
-                isSelected && !isPrefilled ? 'bg-primary/30' : 'bg-transparent',
+                isHighlighted && !isSelected ? 'bg-secondary' : '',
+                isSameValue && !isPrefilled ? 'bg-primary/20' : '',
+                isSelected && !isPrefilled ? 'bg-primary/40' : 'bg-transparent',
                 isConflict && !isPrefilled ? 'bg-destructive/70 !text-destructive-foreground animate-pulse' : '',
-                !isSelected && !isConflict && isSameValue && !isPrefilled ? 'bg-primary/10' : '',
                 'hover:bg-primary/10 disabled:hover:bg-transparent'
               )}
             >

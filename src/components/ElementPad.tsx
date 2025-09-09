@@ -60,7 +60,7 @@ export function ElementPad() {
                   >
                     {el}
                     {isClient && (
-                      <Badge variant={isComplete ? "default" : "secondary"} className={cn("absolute -top-2 -right-2 px-1.5 text-xs", isComplete ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground")}>
+                      <Badge variant={isComplete ? "default" : "secondary"} className={cn("absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center justify-center text-xs", isComplete ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground")}>
                         {remaining < 0 ? 0 : remaining}
                       </Badge>
                     )}
